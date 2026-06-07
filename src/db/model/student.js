@@ -13,7 +13,7 @@ const studentSchema = new Schema(
     },
     gender: {
       type: String,
-      enum: ['male', 'famale', 'other'],
+      enum: ['male', 'female', 'other'],
       required: true,
     },
     avgMark: {
@@ -25,7 +25,7 @@ const studentSchema = new Schema(
       default: false,
     },
   },
-  { timesamps: true, versionKey: false },
+  { timestamps: true, versionKey: false },
 );
-
+studentSchema.index({gender:1, avgMark: 1});
 export const Student = model('Student', studentSchema);

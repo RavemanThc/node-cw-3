@@ -6,6 +6,7 @@ import { errorNotFound } from './middleware/errorNotFound.js';
 import { logger } from './middleware/logger.js';
 import 'dotenv/config';
 import { connectMongoDb } from './db/connectMongoDb.js';
+import { errors } from 'celebrate';
 
 const app = express();
 const PORT = process.env.PORT ?? 3000;
@@ -23,6 +24,7 @@ await connectMongoDb();
 
 app.use(studentRouters);
 app.use(errorNotFound);
+app.use(errors());
 app.use(errorHandler);
 
 app.listen(PORT, () => {
